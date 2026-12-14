@@ -14,7 +14,7 @@ string Tabs(short NumberOfTabs)
 }
 
 // Header
-void GameHeader()
+void Header()
 {
     cout << Tabs(3) << "_________________________________________________________________\n";
     cout << Tabs(3) << "__________________+++ G a m e   O v e r e +++____________________\n";
@@ -22,7 +22,7 @@ void GameHeader()
 }
 
 // Footer
-void GameFooter()
+void Footer()
 {
     cout << "\n";
     cout << Tabs(3) << "_________________________________________________________________\n";
@@ -184,7 +184,7 @@ void PrintRoundWinner(stRoundInfo RoundInfo)
 void PrintGameResult(stGameResult GameResult)
 {
 
-    GameHeader();
+    Header();
 
     cout << Tabs(3) << "Game Round         : " << GameResult.GameRounds << "\n";
     cout << Tabs(3) << "Player1 won times  : " << GameResult.Player1WinTimes << "\n";
@@ -208,7 +208,7 @@ void PrintGameResult(stGameResult GameResult)
         printf("\033]11;#CAA701\007"); // #CAA701
     }
 
-    GameFooter();
+    Footer();
     cout << endl;
 }
 
