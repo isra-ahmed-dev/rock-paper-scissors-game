@@ -49,10 +49,10 @@ short ReadNumberInRange(short From, short To, string Message)
             cin.clear();
             cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
-            cout << "Invalid Number! Please nter a valid one: ";
+            cout << "Invalid Number! Please enter a valid one: ";
             cin >> Number;
         }
-        
+
     } while (Number < From || Number > To);
 
     return Number;
