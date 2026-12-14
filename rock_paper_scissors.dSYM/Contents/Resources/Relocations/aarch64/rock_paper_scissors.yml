@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/israabualbasher/MyPortfolioProjects/rock-paper-scissors-game/rock_paper_scissors'
+relocations:     []
+...
