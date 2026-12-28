@@ -2,7 +2,7 @@
 #include <cstdlib>
 
 using namespace std;
-// Tabs
+
 string Tabs(short NumberOfTabs)
 {
     string t = "";
@@ -13,7 +13,6 @@ string Tabs(short NumberOfTabs)
     return t;
 }
 
-// Header
 void Header()
 {
     cout << Tabs(3) << "_________________________________________________________________\n";
@@ -21,20 +20,17 @@ void Header()
     cout << Tabs(3) << "_________________________________________________________________\n";
 }
 
-// Footer
 void Footer()
 {
     cout << "\n";
     cout << Tabs(3) << "_________________________________________________________________\n";
 }
 
-// Reset Screen
 void RestScreen()
 {
     printf("\033]111\007");
 }
 
-// Get Number In Range
 short ReadNumberInRange(short From, short To, string Message)
 {
     short Number = 0;
@@ -58,7 +54,6 @@ short ReadNumberInRange(short From, short To, string Message)
     return Number;
 }
 
-// To Get Random Number
 int RandomNumber(int From, int To)
 {
     int RandomNumber = 0;
@@ -67,13 +62,11 @@ int RandomNumber(int From, int To)
     return RandomNumber;
 }
 
-// Get How many rounds
 short HowManyRounds()
 {
     return ReadNumberInRange(1, 10, "\nHow Many Rounds (1 - 10) ?");
 }
 
-// Enum Choices
 enum enGameChoice
 {
     Rock = 1,
@@ -81,7 +74,6 @@ enum enGameChoice
     Scissors = 3
 };
 
-// Enum Winner
 enum enWinner
 {
     Player1 = 1,
@@ -89,7 +81,6 @@ enum enWinner
     Draw = 3
 };
 
-// Struct Round 
 struct stRoundInfo
 {
     short RoundNumber = 0;
@@ -99,7 +90,6 @@ struct stRoundInfo
     string WinnerName = "";
 };
 
-// Struct Game
 struct stGameResult
 {
     short GameRounds = 0;
@@ -110,19 +100,16 @@ struct stGameResult
     string WinnerName = "";
 };
 
-// Computer Choice
 enGameChoice ReadComputerChoice()
 {
     return (enGameChoice)RandomNumber(1, 3);
 }
 
-// Player1 Choice
 enGameChoice ReadPlayer1Choice()
 {
     return (enGameChoice)ReadNumberInRange(1, 3, "\nYour choice: [1]: Rock, [2]: Paper, [3]: Scissors ? ");
 }
 
-// Round Winner
 enWinner WhoWonTheRound(stRoundInfo Info)
 {
     if (Info.Player1Choice == Info.ComputerChoice)
@@ -140,7 +127,6 @@ enWinner WhoWonTheRound(stRoundInfo Info)
     return enWinner::Draw;
 }
 
-// Game Winner
 enWinner WhoWonTheGame(short Player1WinTimes, short ComputerWinTimes)
 {
     if (Player1WinTimes > ComputerWinTimes)
@@ -151,21 +137,18 @@ enWinner WhoWonTheGame(short Player1WinTimes, short ComputerWinTimes)
         return enWinner::Draw;
 }
 
-// Choice Name
 string ChoiceName(enGameChoice Choice)
 {
     string ArrChoiceNames[3] = {"Rock", "Paper", "Scissors"};
     return ArrChoiceNames[Choice - 1];
 }
 
-// Winner Name
 string WinnerName(enWinner Winner)
 {
     string ArrWinnerNames[3] = {"Player1", "Computer", "No Winner"};
     return ArrWinnerNames[Winner - 1];
 }
 
-// Print Round Results
 void PrintRoundWinner(stRoundInfo RoundInfo)
 {
     cout << "\n_________________ Round [" << RoundInfo.RoundNumber << "] _________________\n";
@@ -190,7 +173,6 @@ void PrintRoundWinner(stRoundInfo RoundInfo)
     cout << "\n";
 }
 
-// Print Game Result
 void PrintGameResult(stGameResult GameResult)
 {
 
@@ -222,7 +204,6 @@ void PrintGameResult(stGameResult GameResult)
     cout << endl;
 }
 
-// Play Game
 stGameResult PlayGame(short HowManyRounds)
 {
     stRoundInfo RoundInfo;
@@ -257,7 +238,6 @@ stGameResult PlayGame(short HowManyRounds)
         WinnerName(WhoWonTheGame(GameResult.Player1WinTimes, GameResult.ComputerWinTimes))};
 }
 
-// Start Game
 void StartGame()
 {
     char PlayAgain = 'Y';
